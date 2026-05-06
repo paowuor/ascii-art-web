@@ -89,39 +89,43 @@
     </style>
 </head>
 <body>
+
 <div class="container">
 
-    <h1>ASCII-Art</h1>
+    <h1>ASCII Art Generator</h1>
 
     <form action="/ascii-art" method="POST">
 
         <label>Enter text:</label>
-        <textarea name="text" rows="4" placeholder="Type something..." required></textarea>
+       <textarea name="text" rows="4" placeholder="Type something..." required>{{.Text}}</textarea>
 
         <div class="radio-group">
             <p>Select style:</p>
 
-            <input type="radio" name="banner" value="standard" checked>
-            <label>Standard</label>
+            <input type="radio" name="banner" value="standard"
+    {{if or (eq .Banner "") (eq .Banner "standard")}}checked{{end}}>
+<label>Standard</label>
 
-            <input type="radio" name="banner" value="shadow">
-            <label>Shadow</label>
+<input type="radio" name="banner" value="shadow"
+    {{if eq .Banner "shadow"}}checked{{end}}>
+<label>Shadow</label>
 
-            <input type="radio" name="banner" value="thinkertoy">
-            <label>Thinkertoy</label>
+<input type="radio" name="banner" value="thinkertoy"
+    {{if eq .Banner "thinkertoy"}}checked{{end}}>
+<label>Thinkertoy</label>
         </div>
 
         <button type="submit">Generate ASCII</button>
     </form>
 
     <hr>
-
-    <div class="error">Error message goes here</div>
-
-    <div class="output">
-        <h2>Output</h2>
-        <pre>Result will appear here...</pre>
-    </div>
+         {{if .Error}}
+<div class="error">{{.Error}}</div>
+{{end}}
+   <div class="output">
+    <h2>Output</h2>
+    <pre>{{printf "%s" .Result}}</pre>
 </div>
+
 </body>
 </html>

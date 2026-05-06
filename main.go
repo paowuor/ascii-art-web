@@ -58,6 +58,8 @@ func asciiHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 data.Result = result
+tmpl.Execute(w,data)
+return
 }
 
 func main() {

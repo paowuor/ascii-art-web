@@ -27,7 +27,9 @@ func home(w http.ResponseWriter, r *http.Request) {
 		Banner: "standard",
 	}
 
-	tmpl.Execute(w, data)
+if err :=	tmpl.Execute(w, data); err != nil{
+	http.Error(w, "500 internal server Error", http.StatusInternalServerError)
+}
 }
 
 func asciiHandler(w http.ResponseWriter, r *http.Request) {
@@ -45,9 +47,13 @@ func asciiHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if text == "" {
-		data.Error = "Please enter some text"
-		tmpl.Execute(w, data)
+		http.Error(w, "400 Bad Request :empty input",http.StatusBadRequest)//ERROR 400
 		return
+	}
+	if banner != "standard" && banner != "shadow" && banner !="thinkertoy"{
+		data.Error = ("Invalid banner selection")
+		tmpl.Execute(w, data)
+		return 
 	}
 
 	result, err := ascii.Generate(text, "banners/"+banner+".txt")

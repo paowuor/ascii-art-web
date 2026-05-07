@@ -66,7 +66,14 @@ return
 }
 
 func main() {
-	http.HandleFunc("/", home)
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request){//Error 404
+		if r.URL.Path != "/" {
+			http.NotFound(w, r)
+			return 
+		}
+		home(w, r)
+		
+	})
 	http.HandleFunc("/ascii-art", asciiHandler)
 
 	http.ListenAndServe(":8080", nil)

@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"html/template"
 	"net/http"
 
@@ -58,9 +57,7 @@ func asciiHandler(w http.ResponseWriter, r *http.Request) {
 
 	result, err := ascii.Generate(text, "banners/"+banner+".txt")
 	if err != nil {
-		fmt.Println("ERROR:", err)
-		data.Error = err.Error()
-		tmpl.Execute(w, data)
+		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)//Error 500 
 		return
 	}
 data.Result = result

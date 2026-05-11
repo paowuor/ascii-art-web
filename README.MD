@@ -7,20 +7,20 @@ Project Structure
 
 The project is organized following standard Go practices to separate logic from presentation:
 
+```project Structure
+
 ascii-art-web/
-│
-├── banners/            # Banner files containing ASCII character templates
-├── internal/           # Private application code
-│   └── ascii/          # Core logic for processing ASCII art
-│       ├── parser.go       # Logic for reading and splitting banner files
-│       ├── printer.go      # Logic for constructing the output string
-│       ├── parser_test.go  # Unit tests for the parser
-│       └── printer_test.go # Unit tests for the printer
-│
-├── templates/          # HTML files for the web interface
-├── main.go             # Entry point: initializes the server and routes
-├── go.mod              # Go module definition
-└── README.md           # Project documentation
+├── banners/
+├── internal/
+│   └── ascii/
+│       ├── parser.go
+│       ├── printer.go
+│       ├── parser_test.go
+│       └── printer_test.go
+├── templates/
+├── main.go
+├── go.mod
+└── README.md
 
 Authors:
 

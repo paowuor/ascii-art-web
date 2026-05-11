@@ -22,7 +22,6 @@ ascii-art-web/
 ├── go.mod              # Go module definition
 └── README.md           # Project documentation
 
-
 Authors:
 
 Paul Owuor - (paowuor)

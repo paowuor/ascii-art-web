@@ -8,6 +8,8 @@ import (
 func TestGenerate(t *testing.T) {
 
 	bannerPath := "../../banners/standard.txt"
+	bannerPath = "../../banners/shadow.txt"
+	bannerPath = "../../banners/thinkertoy.txt"
 	
 	tests := []struct {
 		name    string
